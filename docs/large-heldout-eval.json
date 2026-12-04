@@ -1,0 +1,118 @@
+{
+  "data": {
+    "train_rows_unique": 1778058,
+    "fit_rows": 60000,
+    "fit_per_class": 30000,
+    "dev_rows": 5000,
+    "test_unique_rows": 95470,
+    "test_balanced_rows": 10000,
+    "test_natural_rows": 30000,
+    "test_natural_toxic_share": 0.07843333333333333
+  },
+  "old_demo_model": {
+    "repo": "muhamedkhaleed/toxic-distilbert",
+    "max_length": 96,
+    "balanced": {
+      "f1": 0.8121212121212121,
+      "precision": 0.7823911028730306,
+      "recall": 0.8442,
+      "accuracy": 0.8047,
+      "roc_auc": 0.88260888,
+      "average_precision": 0.877860716122271,
+      "confusion": {
+        "tp": 4221,
+        "fp": 1174,
+        "fn": 779,
+        "tn": 3826
+      },
+      "n": 10000
+    },
+    "natural": {
+      "f1": 0.3605577689243028,
+      "precision": 0.2290875618455874,
+      "recall": 0.8461538461538461,
+      "accuracy": 0.7646,
+      "roc_auc": 0.8808646347121245,
+      "average_precision": 0.4736628111915519,
+      "confusion": {
+        "tp": 1991,
+        "fp": 6700,
+        "fn": 362,
+        "tn": 20947
+      },
+      "n": 30000
+    }
+  },
+  "new_model": {
+    "max_length": 128,
+    "epochs": 2,
+    "batch_size": 32,
+    "lr": 3e-05,
+    "full_finetune": true,
+    "dev_history": [
+      {
+        "epoch": 1,
+        "f1": 0.8900688298918388,
+        "precision": 0.8754352030947775,
+        "recall": 0.9052,
+        "accuracy": 0.8882,
+        "roc_auc": 0.95549832,
+        "average_precision": 0.9543464688959153,
+        "confusion": {
+          "tp": 2263,
+          "fp": 322,
+          "fn": 237,
+          "tn": 2178
+        },
+        "n": 5000
+      },
+      {
+        "epoch": 2,
+        "f1": 0.8939096267190569,
+        "precision": 0.8783783783783784,
+        "recall": 0.91,
+        "accuracy": 0.892,
+        "roc_auc": 0.95721544,
+        "average_precision": 0.9562919977199562,
+        "confusion": {
+          "tp": 2275,
+          "fp": 315,
+          "fn": 225,
+          "tn": 2185
+        },
+        "n": 5000
+      }
+    ],
+    "balanced": {
+      "f1": 0.8907184161521121,
+      "precision": 0.8733423025177782,
+      "recall": 0.9088,
+      "accuracy": 0.8885,
+      "roc_auc": 0.9575604000000001,
+      "average_precision": 0.9554309768470851,
+      "confusion": {
+        "tp": 4544,
+        "fp": 659,
+        "fn": 456,
+        "tn": 4341
+      },
+      "n": 10000
+    },
+    "natural": {
+      "f1": 0.5230125523012552,
+      "precision": 0.36809284600727527,
+      "recall": 0.9031024224394391,
+      "accuracy": 0.8708,
+      "roc_auc": 0.9567321786499954,
+      "average_precision": 0.7496378950982974,
+      "confusion": {
+        "tp": 2125,
+        "fp": 3648,
+        "fn": 228,
+        "tn": 23999
+      },
+      "n": 30000
+    }
+  },
+  "elapsed_seconds": 513.4594104290009
+}
