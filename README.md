@@ -9,6 +9,10 @@ A local binary-toxicity classifier with an offline data validator and explicit t
 - Both are **development-slice numbers on a small balanced subset** - not a held-out benchmark, not natural prevalence, and not a Jigsaw six-label evaluation (binary `toxic` only).
 - 25 tests, 94% statement coverage, including a real optimizer epoch on a tiny DistilBERT with changed weights and safetensors reload. Coverage is not toxicity accuracy.
 
+## Live demo
+
+Try it in the browser: https://toxic-comment-classifier-demo.streamlit.app/ (code: https://github.com/MuhaamedKhaleed/toxic-comment-demo). Type a comment or use the example buttons to get a toxic score. The trained weights are hosted for demo use at https://huggingface.co/muhamedkhaleed/toxic-distilbert (a third free Kaggle CPU run, 2 epochs, 600 comments per class: F1 0.803, precision 0.761, recall 0.850, accuracy 0.792, AUROC 0.859 on a 240-comment balanced development slice). Same caveat as above: a small development slice, not a held-out benchmark, and the score is not calibrated. Not for moderation decisions.
+
 ## Quickstart (fresh clone, about 2 minutes)
 
 Needs Python 3.11 or 3.12 (locked wheels have no 3.13+ build), internet for the first install/downloads, ~2 GB free RAM.
