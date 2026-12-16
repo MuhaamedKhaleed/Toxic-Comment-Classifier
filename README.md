@@ -9,9 +9,27 @@ A local binary-toxicity classifier with an offline data validator and explicit t
 - Still one run and one seed, binary `toxic` only, not calibrated, no subgroup analysis. Low precision at natural prevalence at threshold 0.5.
 - 25 tests, 94% statement coverage, including a real optimizer epoch on a tiny DistilBERT with changed weights and safetensors reload. Coverage is not toxicity accuracy.
 
+![Held-out confusion matrices](docs/figures/toxic-confusion.png)
+
+![Before vs after the larger training run](docs/figures/toxic-metrics.png)
+
+The same model scored two ways: a balanced 10,000-comment slice, and the natural 30,000-comment mix where only 7.8% are toxic. The second panel is why precision drops to 0.37 at the 0.5 cutoff on real-world mix. Raw numbers: `docs/large-heldout-eval.json`.
+
+![Live demo output for its toxic example](docs/figures/demo-example-2.png)
+
+The live demo on its built-in example-2 comment: the model scores it 1.00 and flags it. This is `demo/app.py` running the same weights as the link above.
+
 ## Live demo
 
-Try it in the browser: https://toxic-comment-classifier-demo.streamlit.app/ (code: https://github.com/MuhaamedKhaleed/toxic-comment-demo). Type a comment or use the example buttons to get a toxic score. The weights behind the demo (the 60,000-comment model from the held-out evaluation above, hosted for demo use only) are at https://huggingface.co/muhamedkhaleed/toxic-distilbert. Same caveat as above: a small development slice, not a held-out benchmark, and the score is not calibrated. Not for moderation decisions.
+Try it in the browser: https://toxic-comment-classifier-demo.streamlit.app/ (code: https://github.com/MuhaamedKhaleed/toxic-comment-demo). Type a comment or use the example buttons to get a toxic score. The weights behind the demo (the 60,000-comment model from the held-out evaluation above, hosted for demo use only) are at https://huggingface.co/muhamedkhaleed/toxic-distilbert. The app source is in [`demo/`](demo/) in this repository. Run it yourself:
+
+```sh
+python -m venv .venv && . .venv/bin/activate
+pip install -r demo/requirements.txt     # streamlit, torch, transformers
+streamlit run demo/app.py
+```
+
+Same caveat as above: a small development slice, not a held-out benchmark, and the score is not calibrated. Not for moderation decisions.
 
 ## Quickstart (fresh clone, about 2 minutes)
 
