@@ -15,6 +15,10 @@ A local binary-toxicity classifier with an offline data validator and explicit t
 
 The same model scored two ways: a balanced 10,000-comment slice, and the natural 30,000-comment mix where only 7.8% are toxic. The second panel is why precision drops to 0.37 at the 0.5 cutoff on real-world mix. Raw numbers: `docs/large-heldout-eval.json`.
 
+![Live demo output for its toxic example](docs/figures/demo-example-2.png)
+
+The live demo on its built-in example-2 comment: the model scores it 1.00 and flags it. This is `demo/app.py` running the same weights as the link above.
+
 ## Live demo
 
 Try it in the browser: https://toxic-comment-classifier-demo.streamlit.app/ (code: https://github.com/MuhaamedKhaleed/toxic-comment-demo). Type a comment or use the example buttons to get a toxic score. The weights behind the demo (the 60,000-comment model from the held-out evaluation above, hosted for demo use only) are at https://huggingface.co/muhamedkhaleed/toxic-distilbert. The app source is in [`demo/`](demo/) in this repository. Run it yourself:
